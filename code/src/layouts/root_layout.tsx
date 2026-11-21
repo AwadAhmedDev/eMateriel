@@ -18,6 +18,11 @@ export default function RootLayout() {
 				<a href="#main-content" className="skipLink">
 					Aller au contenu principal
 				</a>
+				{/* Site de démonstration : visible sur toutes les pages, pour qu'aucun visiteur ne s'y trompe */}
+				<div className="demoBanner" role="note">
+					Site de démonstration (projet de formation et portfolio) : aucune vente réelle, paiement Stripe en
+					mode test. <a href="/mentions-legales">En savoir plus</a>
+				</div>
 				<div className="container">
 					<Outlet />
 				</div>

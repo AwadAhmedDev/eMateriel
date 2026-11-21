@@ -1,6 +1,19 @@
 # eMatériel — boutique en ligne de matériel électronique
 
+[![CI](https://github.com/AwadAhmedDev/eMateriel/actions/workflows/ci.yaml/badge.svg)](https://github.com/AwadAhmedDev/eMateriel/actions/workflows/ci.yaml)
+
+**▶ Démo en ligne : https://darkseagreen-sandpiper-710943.hostingersite.com**
+
 Application e-commerce full stack réalisée pendant ma formation de développeur web et web mobile chez **Simplon.co**, puis finalisée pour une mise en ligne (sécurité, paiement, RGPD, référencement, accessibilité).
+
+> **Site de démonstration** : aucune vente réelle. Le paiement passe par Stripe en **mode test** (carte `4242 4242 4242 4242`, date future, n'importe quel code).
+
+| Compte de démo | E-mail | Mot de passe |
+|---|---|---|
+| Administrateur (back-office) | `demo-admin@emateriel-demo.fr` | `DemoAdmin2026` |
+| Client | `demo-client@emateriel-demo.fr` | `DemoClient2026` |
+
+Les données de la démo sont remises à zéro automatiquement toutes les 24 h : catalogue, commandes et comptes. Les comptes de démo ne peuvent pas être rétrogradés depuis l'administration.
 
 ## Fonctionnalités
 

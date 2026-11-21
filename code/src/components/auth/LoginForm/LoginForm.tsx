@@ -13,8 +13,18 @@ export function LoginForm({ onSuccess }: { onSuccess: (user: SessionUser) => voi
 	const {
 		register,
 		handleSubmit,
+		setValue,
 		formState: { errors, isSubmitting },
 	} = useForm<LoginValues>();
+
+	// démo publique : comptes affichés pour que les visiteurs testent la boutique et le back-office
+	const demoAccounts =
+		(import.meta.env.VITE_DEMO_MODE ? import.meta.env.VITE_DEMO_MODE === "true" : import.meta.env.PROD)
+			? [
+					{ label: "Administrateur", email: "demo-admin@emateriel-demo.fr", password: "DemoAdmin2026" },
+					{ label: "Client", email: "demo-client@emateriel-demo.fr", password: "DemoClient2026" },
+				]
+			: [];
 
 	const onSubmit = async (values: LoginValues) => {
 		setError("");
@@ -26,6 +36,29 @@ export function LoginForm({ onSuccess }: { onSuccess: (user: SessionUser) => voi
 
 	return (
 		<form onSubmit={handleSubmit(onSubmit)} noValidate>
+			{demoAccounts.length > 0 && (
+				<div className="demoAccounts">
+					<p>
+						<strong>Comptes de démonstration</strong> (données remises à zéro chaque jour) :
+					</p>
+					<ul>
+						{demoAccounts.map((account) => (
+							<li key={account.email}>
+								<button
+									type="button"
+									onClick={() => {
+										setValue("email", account.email);
+										setValue("password", account.password);
+									}}
+								>
+									{account.label}
+								</button>{" "}
+								{account.email} / {account.password}
+							</li>
+						))}
+					</ul>
+				</div>
+			)}
 			{error && (
 				<p className="form-message error" role="alert">
 					{error}

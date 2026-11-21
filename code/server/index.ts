@@ -29,6 +29,12 @@ if (process.env.DB_AUTO_INIT === "true") {
 	await initDatabase();
 }
 
+// Démo publique : comptes de démonstration + remise à zéro des données toutes les 24 h
+const demo = await import("./service/demo_service");
+if (demo.isDemo()) {
+	await demo.scheduleDemoReset().catch((error) => console.error("Démo", error));
+}
+
 // Un seul serveur Node : API + site React (pratique pour Hostinger).
 const app = new Server().startServer();
 const production = process.env.NODE_ENV === "production";

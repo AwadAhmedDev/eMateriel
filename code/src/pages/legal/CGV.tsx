@@ -8,6 +8,10 @@ export default function CGV() {
 			<Seo title="Conditions générales de vente" description="Conditions générales de vente d'eMatériel : commande, prix, paiement, livraison, rétractation, garanties." path="/cgv" />
 			<h1>Conditions générales de vente</h1>
 
+			<p className="form-message info" role="note">
+				{LEGAL.demoNotice} Les conditions ci-dessous illustrent celles d'une vraie boutique en ligne.
+			</p>
+
 			<h2>1. Objet</h2>
 			<p>
 				Les présentes conditions régissent les ventes conclues sur le site {LEGAL.siteName}, édité par{" "}
