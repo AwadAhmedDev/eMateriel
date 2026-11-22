@@ -23,6 +23,13 @@ Application e-commerce full stack réalisée pendant ma formation de développeu
 - Produits : ajout, modification, suppression, image, **modification rapide du stock**.
 - Catégories, utilisateurs (changement de rôle), messages de contact (lu / non lu, suppression).
 
+## Qualité
+
+| Lighthouse (site en ligne, 22/11/2026) | Performance | Accessibilité | Bonnes pratiques | SEO |
+|---|---|---|---|---|
+| Ordinateur | 100 | 100 | 100 | 100 |
+| Mobile | 98 | 100 | 100 | 100 |
+
 ## Stack technique
 
 | Couche | Technologies |
@@ -33,7 +40,7 @@ Application e-commerce full stack réalisée pendant ma formation de développeu
 | Base de données | **MySQL** (MariaDB compatible) |
 | Paiement | Stripe Checkout (API HTTP, mode test uniquement) |
 | Sécurité | mots de passe hachés (scrypt), JWT (`jose`, 2 h), rôles vérifiés par l'API, Helmet (CSP, HSTS), limitation des tentatives, HTTPS forcé, upload d'images contrôlé |
-| Tests | Vitest + Supertest : 53 tests d'intégration de l'API sur une vraie base MySQL |
+| Tests | Vitest + Supertest : 63 tests d'intégration de l'API sur une vraie base MySQL |
 | CI | GitHub Actions : types, build, tests à chaque push et pull request |
 
 ## Architecture
