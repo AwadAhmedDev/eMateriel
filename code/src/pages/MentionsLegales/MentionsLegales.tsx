@@ -8,10 +8,6 @@ export default function MentionsLegales() {
 			<Seo title="Mentions légales" description="Mentions légales du site eMatériel." path="/mentions-legales" />
 			<h1>Mentions légales</h1>
 
-			<p className="form-message info" role="note">
-				{LEGAL.demoNotice}
-			</p>
-
 			<h2>Éditeur du site</h2>
 			<p>
 				{LEGAL.editor}, {LEGAL.legalForm}

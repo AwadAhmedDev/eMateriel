@@ -29,10 +29,16 @@ if (process.env.DB_AUTO_INIT === "true") {
 	await initDatabase();
 }
 
-// Démo publique : comptes de démonstration + remise à zéro des données toutes les 24 h
-const demo = await import("./service/demo_service");
-if (demo.isDemo()) {
-	await demo.scheduleDemoReset().catch((error) => console.error("Démo", error));
+// Comptes de démonstration publiés le 21/11/2026 puis retirés : suppression idempotente
+// (commandes associées supprimées en cascade), avec la table de suivi de la démo.
+// shortcut: inutile après le premier déploiement qui l'a exécuté ; à retirer ensuite.
+{
+	const { default: MySQLService } = await import("./service/mysql_service");
+	const pool = await new MySQLService().connect();
+	await pool
+		.query("DELETE FROM user WHERE email IN ('demo-admin@emateriel-demo.fr', 'demo-client@emateriel-demo.fr')")
+		.then(() => pool.query("DROP TABLE IF EXISTS demo_meta"))
+		.catch((error) => console.error("Nettoyage des comptes de démo :", error));
 }
 
 // Un seul serveur Node : API + site React (pratique pour Hostinger).

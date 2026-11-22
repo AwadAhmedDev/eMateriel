@@ -142,60 +142,6 @@
 	color: var(--success);
 	border: 1px solid #a7f3d0;
 }
-.form-message.info {
-	background: var(--primary-soft);
-	color: var(--text);
-	border: 1px solid #bfd3fe;
-}
-
-/* Bandeau « site de démonstration » en haut de toutes les pages */
-.demoBanner {
-	background: #fef3c7;
-	color: #78350f;
-	border-bottom: 1px solid #fcd34d;
-	font-size: 0.85rem;
-	text-align: center;
-	padding: 0.45rem 1rem;
-	line-height: 1.4;
-}
-.demoBanner a {
-	color: inherit;
-	font-weight: 600;
-}
-
-/* Comptes de démonstration sur la page de connexion */
-.demoAccounts {
-	margin-bottom: 1rem;
-	padding: 0.75rem 1rem;
-	border: 1px dashed var(--primary);
-	border-radius: var(--radius);
-	background: var(--primary-soft);
-	font-size: 0.9rem;
-}
-.demoAccounts p {
-	margin: 0 0 0.5rem;
-}
-.demoAccounts ul {
-	list-style: none;
-	margin: 0;
-	padding: 0;
-	display: grid;
-	gap: 0.4rem;
-}
-.demoAccounts button {
-	font: inherit;
-	font-size: 0.85rem;
-	padding: 0.35rem 0.6rem;
-	border: 1px solid var(--primary);
-	border-radius: var(--radius);
-	background: var(--surface);
-	color: var(--primary);
-	cursor: pointer;
-}
-.demoAccounts button:hover {
-	background: var(--primary);
-	color: #fff;
-}
 
 /* champ piège anti-robots : hors écran, ignoré des lecteurs d'écran */
 .hp-field {
